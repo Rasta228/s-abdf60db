@@ -276,7 +276,7 @@ const G={kom:['ig','Instagram, комментарии'],dir:['ig','Instagram, д
 let otv={};
 function mesto(m,kto,poyas){const[c,n]=G[m];$('#gde').className='gde '+c;$('#gde').textContent=n;$('#poyas').textContent=poyas;$('#sh1').textContent=kto;$('#sh2').textContent=n.replace('твой','').replace('твоя','').replace(',  ',', ');$('#sh2').style.color=`var(--${c})`;const tg=m==='kan'||m==='lic';$('#lenta').className='lenta'+(tg?' tg':'');$('#vyb').className='vyb'+(tg?' tg':'')}
 const chisto=()=>$('#lenta').replaceChildren();
-function sk(t,ya,im){const d=el('div',{class:'s'+(ya?' ya':'')});if(im)d.append(el('img',{src:`f/${im}.jpg`,alt:''}));d.append(t);$('#lenta').append(d);requestAnimationFrame(()=>{$('#lenta').scrollTop=im?d.offsetTop-70:$('#lenta').scrollHeight})}
+function sk(t,ya,im){const d=el('div',{class:'s'+(ya?' ya':'')});if(im)d.append(el('img',{src:`f/${im}.jpg`,alt:''}));d.append(t);$('#lenta').append(d);requestAnimationFrame(()=>{$('#lenta').scrollTop=im?0:$('#lenta').scrollHeight})}
 function kn(...b){$('#vyb').replaceChildren(...b.map(([t,f])=>el('button',{type:'button',onclick:f},t)))}
 const zanovo=['Пройти ещё раз',()=>start(dverSeychas)];
 let dverSeychas='mesto';
