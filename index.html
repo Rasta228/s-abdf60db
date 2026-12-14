@@ -83,7 +83,7 @@ input[type=range]{width:100%;accent-color:var(--noch);height:30px}
 .plan input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ok)}.plan b{display:block;color:var(--noch)}.plan label:has(:checked){opacity:.62}
 .vopr{margin:22px 0 0;padding-left:22px}.vopr li{margin-bottom:10px;padding-left:5px}
 footer{margin-top:60px;background:var(--noch);color:#dbe8f0;padding:38px 0}
-@media(max-width:860px){.leg,.schet{grid-template-columns:1fr}.proba{display:flex;flex-direction:column;align-items:stretch;gap:18px}.proba>div:first-child{display:contents}.seychas{position:sticky;top:8px;z-index:2;margin:0;padding:13px 16px;font-size:15.5px;line-height:1.4;border:1px solid var(--liniya)}.ekr{height:540px}.tel{width:100%;max-width:390px;margin:0 auto}.kart{grid-template-columns:1fr;padding:18px}.kart>img{height:210px;object-fit:cover;object-position:center 15%}.kart>img[src*=leto],.kart>img[src*=rassvet]{object-position:center 72%}.god div{grid-template-columns:1fr}section{padding-top:52px}.pyat{grid-template-columns:1fr;gap:0}.pyat dd{margin-bottom:9px}}
+@media(max-width:860px){.leg,.schet{grid-template-columns:1fr}.proba{display:flex;flex-direction:column;align-items:stretch;gap:18px}.proba>div:first-child{display:contents}.seychas{margin:0;scroll-margin-top:12px;min-height:104px;padding:13px 16px;font-size:15.5px;line-height:1.4;border:1px solid var(--liniya)}.ekr{height:min(540px,calc(100svh - 190px));min-height:430px}.tel{width:100%;max-width:390px;margin:0 auto}.kart{grid-template-columns:1fr;padding:18px}.kart>img{height:210px;object-fit:cover;object-position:center 15%}.kart>img[src*=leto],.kart>img[src*=rassvet]{object-position:center 72%}.god div{grid-template-columns:1fr}section{padding-top:52px}.pyat{grid-template-columns:1fr;gap:0}.pyat dd{margin-bottom:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -293,7 +293,7 @@ function itog(){const t=T.find(x=>x.id===vybor());$('#poyas').textContent='От�
 function kanal(t){chisto();mesto('kan','Аркаим, Байкал, Алтай, Таиланд','Подарок это пост в канале. Кто подписался, увидит все туры года, даже если сейчас не поедет.');sk(`${t.p}\n\n${PRAKT}\n\nДаты: ${t.d}.${ranshe(t)}\n\n${PODP}`,0,t.f);kn(['Написать Алёне',()=>lichka(t)],zanovo)}
 function b1(){chisto();mesto('dir','Алёна','Одно сообщение и одна кнопка. Дальше человек сразу у тебя в личке.');const t=T[0];sk(`Привет! Это Алёна. Программу ${t.rod} присылаю в Telegram, там же сама отвечаю на вопросы. Нажми кнопку, сообщение уже написано.`);kn(['Получить программу',()=>lichka(t)])}
 function lichka(t){chisto();mesto('lic','Алёна Садовникова','Фраза уже стоит в поле ввода, человек её только отправил. Дальше отвечаешь ты.');sk(tgTekst(t),1);setTimeout(()=>{sk('Привет! Рада тебе. Что тебя зацепило? И что сейчас происходит, что захотелось поехать?');kn(['Ответить',()=>{sk('Устала, хочу тишины. Но боюсь ехать одна',1);setTimeout(()=>{sk('Понимаю тебя. Запишу голосовое, расскажу, как проходит первый вечер, и пришлю программу.');sk(`Хочешь, закреплю за тобой место на ${t.d}?`);kn(zanovo)},600)}])},600)}
-document.querySelectorAll('.dver').forEach(b=>b.onclick=()=>start(b.dataset.d));start('mesto');
+document.querySelectorAll('.dver').forEach(b=>b.onclick=()=>{start(b.dataset.d);if(innerWidth<=860)$('.seychas').scrollIntoView({behavior:'smooth',block:'start'})});start('mesto');
 
 /* счёт */
 const sl=(n,a,b,c)=>{const x=n%100,y=n%10;return x>10&&x<20?c:y===1?a:y>1&&y<5?b:c};
