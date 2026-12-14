@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Алёна, твоя стратегия: одна дорога ко всем ретритам</title>
+<style>
+@font-face{font-family:Forum;src:url(f/forum-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116;font-display:swap}
+@font-face{font-family:Forum;src:url(f/forum-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Golos;font-weight:400 700;src:url(f/golos-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116;font-display:swap}
+@font-face{font-family:Golos;font-weight:400 700;src:url(f/golos-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+:root{--noch:#12283c;--text:#1d2f3e;--tiho:#566b7b;--fon:#f4f8fa;--list:#fff;--liniya:#d3e0e7;--led:#e3eef3;
+--ig:#b23a64;--ig-f:#fbeaf0;--kanal:#20708f;--kanal-f:#e2f1f6;--lichka:#95600f;--lichka-f:#fbf0dc;--ok:#2c6e58}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fon);color:var(--text);font:400 17px/1.55 Golos,system-ui,sans-serif}
+h1,h2,h3{font-family:Forum,Georgia,serif;font-weight:400;color:var(--noch);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,9vw,76px)}h2{font-size:clamp(31px,5.4vw,46px)}h3{font-size:24px}
+p{margin:0}.shir{max-width:1060px;margin:0 auto;padding:0 20px}
+section{padding:66px 0 10px}.vvod{max-width:640px;margin-top:14px;color:var(--tiho);font-size:18px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #e0a94a;outline-offset:2px;border-radius:8px}
+/* обложка */
+.obl{background:var(--noch);color:#dbe8f0;padding:64px 0 58px}
+.obl h1{color:#fff}.obl .shir>p{max-width:600px;margin-top:20px;font-size:19px}
+.put{display:flex;flex-wrap:wrap;gap:8px 0;margin-top:36px;padding:0;list-style:none}
+.put li{display:flex;align-items:center;font-weight:500;color:#fff}
+.put li:not(:last-child)::after{content:"";width:26px;height:2px;margin:0 10px;background:#e0a94a}
+/* метки места */
+.gde{display:inline-block;font-family:Golos,system-ui,sans-serif;line-height:1.5;padding:3px 11px;border-radius:99px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.ig{background:var(--ig-f);color:var(--ig)}.kanal{background:var(--kanal-f);color:var(--kanal)}.lichka{background:var(--lichka-f);color:var(--lichka)}
+.leg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.leg div{background:var(--list);border:1px solid var(--liniya);border-radius:16px;padding:18px}
+.leg p{margin-top:9px;font-size:16px}
+/* дорога */
+.dor{list-style:none;margin:32px 0 0;padding:0;position:relative}
+.dor::before{content:"";position:absolute;left:19px;top:14px;bottom:40px;width:2px;background:#e0a94a}
+.dor li{position:relative;padding:0 0 26px 60px}
+.dor b.n{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--noch);color:#fff;font:400 21px/40px Forum,serif;text-align:center}
+.dor h3{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.dor p{margin-top:6px;max-width:660px}.dor .kto{color:var(--tiho);font-size:15.5px}
+/* телефон */
+.proba{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:44px;align-items:start;margin-top:30px}
+.dveri{display:grid;gap:12px}.dver{text-align:left;background:var(--list);border:2px solid var(--liniya);border-radius:16px;padding:16px 18px}
+.dver[aria-pressed=true]{border-color:var(--noch)}.dver b{display:block;font-size:18px;color:var(--noch)}.dver span{color:var(--tiho);font-size:15.5px}
+.seychas{margin-top:22px;padding:18px;border-radius:16px;background:var(--led)}.seychas p{margin-top:8px}
+.tel{border-radius:40px;background:#0c1b29;padding:11px}
+.ekr{border-radius:30px;overflow:hidden;background:#fff;height:610px;display:flex;flex-direction:column}
+.shap{padding:15px 17px 12px;border-bottom:1px solid #e5ebef;background:#fff}.shap b{display:block;font-size:16px;color:#111}.shap small{font-weight:600;font-size:13px}
+.lenta{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:15.5px;line-height:1.42}
+.lenta.tg{background:#dceaf2}.s{max-width:86%;padding:10px 13px;border-radius:18px;background:#eef1f4;color:#17222b;white-space:pre-line}
+.tg .s{background:#fff}.s.ya{align-self:flex-end;background:var(--ig);color:#fff}.tg .s.ya{background:#d6f1c9;color:#17222b}
+.s img{display:block;width:100%;height:190px;object-fit:cover;object-position:center 22%;border-radius:11px;margin-bottom:9px}
+.vyb{display:flex;flex-wrap:wrap;gap:7px;padding:11px 14px 16px;border-top:1px solid #e5ebef;background:#fff}
+.vyb button{border:1.5px solid var(--ig);color:var(--ig);background:#fff;border-radius:99px;padding:9px 14px;font-size:15px;font-weight:600;min-height:44px}
+.vyb.tg button{border-color:var(--kanal);color:var(--kanal)}.vyb button:hover{background:#f6f9fb}
+/* сезоны */
+.sez{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}.sez button{background:var(--list);border:1.5px solid var(--liniya);border-radius:99px;padding:10px 17px;min-height:44px;font-weight:500}
+.sez button[aria-pressed=true]{background:var(--noch);border-color:var(--noch);color:#fff}
+.kart{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;margin-top:20px;background:var(--list);border:1px solid var(--liniya);border-radius:22px;padding:24px}
+.kart>img{width:100%;border-radius:14px;display:block}.kart h3{font-size:31px}
+.pyat{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin:16px 0 0}.pyat dt{color:var(--tiho)}.pyat dd{margin:0;font-weight:500}
+.tx{margin-top:15px;border:1px solid var(--liniya);border-radius:14px;padding:14px 16px;background:#fbfdfe}
+.tx header{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:7px;font-weight:600;color:var(--noch)}
+.tx p{white-space:pre-line;overflow-wrap:anywhere}.kart>div{min-width:0}.kop{border:1px solid var(--liniya);background:#fff;border-radius:99px;padding:6px 14px;font-size:14.5px;min-height:36px;white-space:nowrap}
+.kop.da{background:var(--ok);border-color:var(--ok);color:#fff}
+/* разговор */
+.shagi{display:grid;gap:14px;margin-top:28px}.shagi .tx{margin:0;background:var(--list)}
+details{background:var(--list);border:1px solid var(--liniya);border-radius:14px;margin-top:9px}summary{cursor:pointer;padding:14px 18px;font-weight:600;color:var(--noch)}details p{padding:0 18px 16px}
+/* год */
+.god{margin-top:28px;display:grid;gap:9px}.god div{display:grid;grid-template-columns:200px 1fr;gap:6px 22px;background:var(--list);border:1px solid var(--liniya);border-left:5px solid #e0a94a;border-radius:12px;padding:14px 18px}
+.god b{color:var(--noch)}.god span{color:var(--tiho)}
+.prav{margin-top:20px;background:var(--noch);color:#fff;border-radius:20px;padding:26px}.prav h3{color:#fff;font-size:28px}.prav p{margin-top:10px;max-width:720px;color:#dbe8f0}
+/* счёт */
+.schet{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:26px;background:var(--list);border:1px solid var(--liniya);border-radius:22px;padding:26px}
+.schet label{display:block;margin-bottom:18px}.schet label span{display:flex;justify-content:space-between;gap:10px}.schet output{font-weight:700;color:var(--noch);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--noch);height:30px}
+.itog{display:grid;gap:11px;align-content:start}.itog div{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--liniya);padding-bottom:10px}.itog b{font-variant-numeric:tabular-nums}
+.itog .glav{border:0;background:var(--led);border-radius:14px;padding:15px 17px;font-size:18px}
+.mel{font-size:15px;color:var(--tiho);margin-top:14px;max-width:760px}
+/* план */
+.plan{margin-top:24px;display:grid;gap:9px}.plan label{display:grid;grid-template-columns:28px 1fr;gap:12px;background:var(--list);border:1px solid var(--liniya);border-radius:14px;padding:15px 17px;cursor:pointer}
+.plan input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ok)}.plan b{display:block;color:var(--noch)}.plan label:has(:checked){opacity:.62}
+.vopr{margin:22px 0 0;padding-left:22px}.vopr li{margin-bottom:10px;padding-left:5px}
+footer{margin-top:60px;background:var(--noch);color:#dbe8f0;padding:38px 0}
+@media(max-width:860px){.leg,.schet{grid-template-columns:1fr}.proba{display:flex;flex-direction:column;align-items:stretch;gap:18px}.proba>div:first-child{display:contents}.seychas{position:sticky;top:8px;z-index:2;margin:0;padding:13px 16px;font-size:15.5px;line-height:1.4;border:1px solid var(--liniya)}.ekr{height:540px}.tel{width:100%;max-width:390px;margin:0 auto}.kart{grid-template-columns:1fr;padding:18px}.kart>img{height:210px;object-fit:cover;object-position:center 15%}.kart>img[src*=leto],.kart>img[src*=rassvet]{object-position:center 72%}.god div{grid-template-columns:1fr}section{padding-top:52px}.pyat{grid-template-columns:1fr;gap:0}.pyat dd{margin-bottom:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="obl"><div class="shir">
+<h1>Алёна, одна дорога ко всем твоим ретритам</h1>
+<p>Туры меняются каждый сезон, а дорога к ним одна. Построим её один раз. Под новый тур ты меняешь только пять строк: место, даты, слово, кадры и гайд.</p>
+<ol class="put"><li>Рилс</li><li>Слово</li><li>Три вопроса</li><li>Подарок</li><li>Личка</li><li>Место в группе</li></ol>
+</div></header>
+
+<section><div class="shir">
+<h2>Что у тебя уже есть</h2>
+<p class="vvod">7 лет ретритов, 1000+ участников, больше 600 отзывов, 971 человек в Telegram-канале и календарь на весь 2027 год. Люди к тебе возвращаются. Не хватает одного: понятной дороги для тех, кто видит тебя впервые.</p>
+</div></section>
+
+<section><div class="shir">
+<h2>Где что происходит</h2>
+<p class="vvod">Три места, у каждого своё дело. Цвет дальше на странице показывает, где ты сейчас.</p>
+<div class="leg">
+<div><span class="gde ig">Instagram, директ</span><p><b>Кнопки здесь.</b> Человек пишет слово, сервис сам задаёт три вопроса и говорит, какое место силы ему подходит.</p></div>
+<div><span class="gde kanal">Telegram, твой канал</span><p><b>Подарок лежит здесь.</b> Пост про его место, практика и ближайшие даты. В посте зовёшь подписаться: кто подписался, увидит все следующие туры.</p></div>
+<div><span class="gde lichka">Telegram, твоя личка</span><p><b>Продаёшь здесь.</b> Отвечаешь сама, голосом и живыми словами. Отдел продаж и бот тебе сейчас не нужны.</p></div>
+</div>
+</div></section>
+
+<section><div class="shir">
+<h2>Вся дорога по шагам</h2>
+<ol class="dor">
+<li><b class="n">1</b><h3>Рилс <span class="gde ig">Instagram</span></h3><p>Говоришь о состоянии человека или о туре. В конце зовёшь написать слово.</p><p class="kto">Делаешь ты, 4 рилса в неделю.</p></li>
+<li><b class="n">2</b><h3>Слово в комментарии <span class="gde ig">Instagram</span></h3><p>Их два. <b>МЕСТО</b> работает весь год: тем, кто о туре ещё не думал. <b>Название тура</b>, например БАЙКАЛ: тем, кто уже хочет ехать.</p><p class="kto">Сервис сам отвечает в директ.</p></li>
+<li><b class="n">3</b><h3>Три вопроса с кнопками <span class="gde ig">Директ</span></h3><p>Что сейчас ближе, сколько есть времени, первый ли раз. Занимает полминуты. Кто написал БАЙКАЛ, вопросы пропускает и сразу попадает к тебе в личку за программой.</p><p class="kto">Делает сервис.</p></li>
+<li><b class="n">4</b><h3>Подарок <span class="gde kanal">Telegram-канал</span></h3><p>Кнопка «Забрать» открывает пост в канале: почему это место, практика на 20 минут, ближайшие даты.</p><p class="kto">Четыре поста пишешь один раз, потом обновляешь в них только даты.</p></li>
+<li><b class="n">5</b><h3>Разговор <span class="gde lichka">Личка</span></h3><p>Под постом ссылка «Написать Алёне». Она открывает твою личку с готовой фразой, человеку остаётся нажать «Отправить».</p><p class="kto">Отвечаешь ты, в тот же день. Нет Telegram: продолжай прямо в директе.</p></li>
+<li><b class="n">6</b><h3>Бронь, тур и следующая бронь <span class="gde lichka">Личка и сам тур</span></h3><p>Бронь закрепляет место. В последний вечер тура, в кругу, ты показываешь следующий маршрут и берёшь бронь на месте.</p><p class="kto">Делаешь ты.</p></li>
+</ol>
+</div></section>
+
+<section id="proba"><div class="shir">
+<h2>Пройди сама, как твоя подписчица</h2>
+<p class="vvod">Нажимай на кнопки в телефоне. Так это увидит человек после твоего рилса.</p>
+<div class="proba">
+<div>
+<div class="dveri">
+<button class="dver" data-d="mesto" aria-pressed="true"><b>Слово МЕСТО</b><span>Рилс: «Вроде всё нормально, а внутри пусто»</span></button>
+<button class="dver" data-d="baikal" aria-pressed="false"><b>Слово БАЙКАЛ</b><span>Рилс: «11 марта везу группу на лёд Байкала»</span></button>
+</div>
+<div class="seychas" aria-live="polite"><span class="gde ig" id="gde">Instagram, комментарии</span><p id="poyas"></p></div>
+</div>
+<div class="tel"><div class="ekr">
+<div class="shap"><b id="sh1"></b><small id="sh2"></small></div>
+<div class="lenta" id="lenta"></div>
+<div class="vyb" id="vyb"></div>
+</div></div>
+</div>
+</div></section>
+
+<section id="sezon"><div class="shir">
+<h2>Смени сезон</h2>
+<p class="vvod">Нажми на тур, и все тексты поменяются под него. Это твой календарь на 2027 год. Бери, правь своими словами, ставь.</p>
+<div class="sez" id="sez"></div>
+<div class="kart" id="kart"></div>
+</div></section>
+
+<section><div class="shir">
+<h2>Рилсы со словом МЕСТО</h2>
+<p class="vvod">Эти темы не зависят от сезона, их можно снимать весь год. Первые фразы опираются на ответы твоих участников и твои посты.</p>
+<div class="shagi" id="vechnye"></div>
+<p class="mel">Неделя: два рилса со словом МЕСТО, два со словом главного тура. Каждый 30-60 секунд вместо трёх минут. Если в камеру говорить тяжело, запиши голос и положи его на кадры из тура, в камеру скажи одну фразу.</p>
+</div></section>
+
+<section><div class="shir">
+<h2>Разговор в личке</h2>
+<p class="vvod">Сначала спроси, потом отрази её же словами, потом покажи, потом позови. Цену называй после третьего шага.</p>
+<div class="shagi" id="razgovor"></div>
+<h3 style="margin-top:34px">Если сомневается</h3>
+<details><summary>«Дорого»</summary><p>Понимаю. Скажи, дело в том, чтобы отдать сразу, или в самой сумме? Если сразу, разобьём на части. Если в сумме, начни с Аркаима: три дня, и цена в несколько раз меньше.</p></details>
+<details><summary>«Я одна, никого не знаю»</summary><p>Понимаю, это волнует. В первый вечер мы знакомимся в кругу. Хочешь, пришлю отзывы девочек, которые тоже приехали одни?</p></details>
+<details><summary>«Боюсь ехать на лёд»</summary><p>Правильно, что спрашиваешь. Пришлю, на чём едем, кто нас везёт и что взять с собой. <b>Алёна, сюда впиши, кто везёт группу: это первый вопрос у всех, кто боится.</b></p></details>
+<details><summary>«Я подумаю»</summary><p>Конечно. Что осталось решить: деньги, даты или отпуск? Давай напишу тебе в четверг, чтобы место не ушло.</p></details>
+<details><summary>«Муж не поймёт»</summary><p>Давай пришлю программу с ценой, адресами и отзывами. Её удобно показать дома. Если у него будут вопросы, отвечу сама.</p></details>
+</div></section>
+
+<section><div class="shir">
+<h2>Год по кругу</h2>
+<p class="vvod">В рилсах в каждый период один главный тур. Остальные не пропадают: их показывает подарок и ты сама в личке.</p>
+<div class="god">
+<div><b>15 декабря - 5 марта</b><p>Зимний Байкал, 11-20 марта <span>· Таиланд 1-12 февраля предлагаешь лично тем, кто уже ездил</span></p></div>
+<div><b>6 марта - 5 апреля</b><p>Байкал на солнцестояние, 18-25 июня <span>· снимаешь прямо с зимнего Байкала</span></p></div>
+<div><b>6 апреля - 25 мая</b><p>Аркаим, 8-10 и 28-30 мая <span>· вход для новых людей</span></p></div>
+<div><b>26 мая - 25 июля</b><p>Алтай, 21-28 августа <span>· июльские Аркаимы идут вторым словом</span></p></div>
+<div><b>26 июля - 12 сентября</b><p>Аркаим, 17-19 сентября <span>· на Алтае берёшь брони на зиму</span></p></div>
+<div><b>С 13 сентября</b><p>Зимний Аркаим и Байкал 2028 <span>· круг начинается заново</span></p></div>
+</div>
+<div class="prav"><h3>Следующий тур продаётся внутри текущего</h3><p>Твои участники сами говорят: «На следующий год едем снова». Не отпускай их с этой мыслью домой. В последний вечер покажи следующий маршрут и закрепи место сразу, пока все вместе.</p></div>
+</div></section>
+
+<section><div class="shir">
+<h2>Сколько нужно, чтобы собрать группу</h2>
+<p class="vvod">Поставь свои числа. Если брони не хватает, внизу видно, скольким бывшим участникам написать лично.</p>
+<div class="schet">
+<div>
+<label><span>Свободных мест <output id="o1"></output></span><input type="range" id="i1" min="1" max="25" value="5"></label>
+<label><span>Недель до конца продаж <output id="o2"></output></span><input type="range" id="i2" min="2" max="14" value="10"></label>
+<label><span>Рилсов в неделю <output id="o3"></output></span><input type="range" id="i3" min="1" max="7" value="4"></label>
+<label><span>Просмотров у одного рилса <output id="o4"></output></span><input type="range" id="i4" min="300" max="10000" step="100" value="800"></label>
+</div>
+<div class="itog" aria-live="polite">
+<div><span>Напишут слово</span><b id="r1"></b></div>
+<div><span>Придут в личку</span><b id="r2"></b></div>
+<div><span>Забронируют из Instagram</span><b id="r3"></b></div>
+<div class="glav"><span id="r4"></span></div>
+</div>
+</div>
+<p class="mel">Это осторожная прикидка, а не обещание: слово пишут 6 человек из 1000 посмотревших, до лички доходит каждый пятый, бронирует каждый восьмой. Из бывших участников бронируют 4 из 100. Через две недели поставим твои настоящие числа.</p>
+</div></section>
+
+<section><div class="shir">
+<h2>Первые две недели</h2>
+<p class="vvod">Отмечай сделанное, страница запомнит.</p>
+<div class="plan" id="plan"></div>
+</div></section>
+
+<section><div class="shir">
+<h2>Ответь нам на пять вопросов</h2>
+<ol class="vopr">
+<li>Сколько свободных мест на Байкал и на Таиланд прямо сейчас?</li>
+<li>Сколько бывших участников у тебя в контактах и где они: Telegram, телефон, таблица?</li>
+<li>Сколько берёшь за бронь и до какого дня доплата?</li>
+<li>Кто везёт группу по льду и на чём?</li>
+<li>Сохранился ли гайд, который раньше приходил на слово «Аркаим»?</li>
+</ol>
+</div></section>
+
+<footer><div class="shir"><p>Если что-то не твоё, скажи: слова и темы меняем, дорогу оставляем. Рустам и команда</p></div></footer>
+
+<script>
+const TG='https://t.me/maslyenka1?text=';
+const T=[
+{id:'baikal',im:'Байкал, зима',f:'baikal',d:'11-20 марта',sl:'БАЙКАЛ',komu:'«Устала», «внутри пусто»',mysl:'Тишина, в которой наконец слышно себя',s:'уже сейчас',g:'Байкал по льду: что взять, чтобы не мёрзнуть',rod:'Байкала',sled:'Аркаим в мае и Алтай в августе',
+h:['Вокруг лёд Байкала, а ты сидишь в горячем источнике.','Не езжай со мной на зимний Байкал, если ждёшь отель и спа.','11 марта везу группу к ламе Итигэлову и на лёд Ольхона. Вот что там будет.'],
+p:'Твоё место сейчас Байкал.\n\nТуда едут, когда внутри накопилось. Там отпускает напряжение, возвращаются силы, и впервые за долгое время становится тихо.'},
+{id:'tailand',im:'Таиланд',f:'tailand',d:'1-12 февраля',sl:'ТАИЛАНД',komu:'Уже была в ретритах, есть две недели',mysl:'Пожить в монастыре, а не посмотреть на него',s:'уже сейчас, лично своим',g:'Как вести себя в монастыре: одежда, подъём, тишина',rod:'Таиланда',sled:'Байкал в марте или в июне',
+h:['3:40 утра. Я в королевском монастыре Таиланда, и мне не хочется спать.','Таиланд без пляжа: 12 дней по монастырям.','Не езжай со мной в Таиланд, если хочешь тусовок.'],
+p:'Твоё место сейчас Таиланд.\n\nДвенадцать дней по монастырям: подъём до рассвета, песнопения, медитация и разговоры с монахами. Туда едут, когда хочется глубже, чем обычный отпуск.'},
+{id:'arkaim',im:'Аркаим, май',f:'rassvet',d:'8-10 и 28-30 мая',sl:'АРКАИМ',komu:'Первый раз, мало времени, ищет себя',mysl:'Три дня, чтобы услышать, куда тебе дальше',s:'с 6 апреля',g:'Аркаим за 3 дня: куда идти и какую гору выбрать под свой запрос',rod:'Аркаима',sled:'Байкал в июне и Алтай в августе',
+h:['Она загадала машину, стоя на гвоздях на горе Любви.','Три дня вместо обычных выходных. Вот что ты успеешь на Аркаиме.','Едешь на Аркаим одна? Вот что происходит в автобусе в первый час.'],
+p:'Твоё место сейчас Аркаим.\n\nТуда едут за ответом: куда мне дальше. Там приходит ясность, отступают старые страхи и появляется смелость что-то поменять. Хватит трёх дней.'},
+{id:'baikalleto',im:'Байкал, лето',f:'leto',d:'18-25 июня',sl:'БАЙКАЛ',komu:'«Устала», отпуск летом',mysl:'Встретить самый длинный день года на Ольхоне',s:'с 6 марта',g:'Ольхон за 5 остановок: где тихо, где фото, где практика',rod:'Байкала',sled:'Алтай в августе',
+h:['Самый длинный день года я встречаю на Байкале.','Зачем все едут к скале Шаманке и почему я веду туда на закате.','Не бери на Байкал эти три вещи.'],
+p:'Твоё место сейчас Байкал.\n\nТуда едут, когда внутри накопилось. Там отпускает напряжение, возвращаются силы, и впервые за долгое время становится тихо.'},
+{id:'altai',im:'Алтай',f:'altai',d:'21-28 августа',sl:'АЛТАЙ',komu:'«Хочу перемен», любит природу',mysl:'Вернуться к себе через горы, воду и баню',s:'с 26 мая',g:'Алтай: что взять на 8 дней и к чему быть готовой',rod:'Алтая',sled:'Аркаим в сентябре и зимний Байкал',
+h:['Мы прожили неделю на Алтае и плакали, когда прощались.','После этой поездки три мои участницы начали говорить на камеру.','Сплав по Катуни, озёра и обрядовая баня: зачем всё это в одном ретрите.'],
+p:'Твоё место сейчас Алтай.\n\nТуда едут вернуться к себе: горы, Катунь, озёра, баня с травами. Там просыпаются силы, на которых потом делают то, что долго откладывали.'},
+{id:'arkaimosen',im:'Аркаим, осень',f:'rassvet',d:'17-19 сентября',sl:'АРКАИМ',komu:'Первый раз, итоги лета, ищет себя',mysl:'Подвести черту под летом и выбрать, куда дальше',s:'с 26 июля',g:'Аркаим за 3 дня: куда идти и какую гору выбрать под свой запрос',rod:'Аркаима',sled:'зимний Аркаим и Байкал в марте',
+h:['Осенью на Аркаиме тихо. Я люблю его именно таким.','Кто из вас знает свой род до седьмого колена? Почти никто.','Три дня вместо обычных выходных. Вот что ты успеешь на Аркаиме.'],
+p:'Твоё место сейчас Аркаим.\n\nТуда едут за ответом: куда мне дальше. Там приходит ясность, отступают старые страхи и появляется смелость что-то поменять. Хватит трёх дней.'}];
+const $=s=>document.querySelector(s), el=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)x==='class'?e.className=a[x]:x.startsWith('on')?e[x]=a[x]:e.setAttribute(x,a[x]);e.append(...k);return e};
+const PRAKT='Практика на 20 минут. Возьми тетрадь.\n1. Запиши три вещи, за которые хочешь сказать себе спасибо.\n2. Допиши фразу: «Я больше не хочу тащить…»\n3. Спроси себя: «Если никто не узнает и не похвалит, я всё равно этого хочу?»';
+const PODP='Подпишись на канал, чтобы не пропустить следующие даты.';
+const ranshe=t=>['baikal','tailand'].includes(t.id)?'':'\nХочешь раньше? 11-20 марта едем на зимний Байкал.';
+const tgTekst=t=>`Привет! Хочу программу ${t.rod}`;
+function kop(tekst){const b=el('button',{class:'kop',type:'button'},'Скопировать');b.onclick=async()=>{try{await navigator.clipboard.writeText(tekst)}catch(e){const a=el('textarea');a.value=tekst;document.body.append(a);a.select();document.execCommand('copy');a.remove()}b.textContent='Скопировано';b.classList.add('da');setTimeout(()=>{b.textContent='Скопировать';b.classList.remove('da')},1600)};return b}
+const tx=(z,t)=>el('div',{class:'tx'},el('header',{},el('span',{},z),kop(t)),el('p',{},t));
+
+/* сезоны */
+function sezon(t){
+ document.querySelectorAll('#sez button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===t.id));
+ const dl=el('dl',{class:'pyat'});[['Даты',t.d],['Слово',t.sl],['Кому',t.komu],['Одна мысль',t.mysl],['Гайд, отдаёшь в личке с программой',t.g],['Начинаешь продавать',t.s],['Показать в последний вечер',t.sled]].forEach(([a,b])=>dl.append(el('dt',{},a),el('dd',{},b)));
+ const post=`${t.p}\n\n${PRAKT}\n\nДаты: ${t.d}.${ranshe(t)} Программу пришлю в личные сообщения.\n\nНаписать Алёне\n\n${PODP}`;
+ $('#kart').replaceChildren(el('img',{src:`f/${t.f}.jpg`,alt:t.im,loading:'lazy'}),el('div',{},el('h3',{},`${t.im}, ${t.d}`),dl,
+  tx('Три рилса, первые фразы',t.h.map((x,i)=>`${i+1}. ${x}`).join('\n')+`\n\nВ конце: «Напиши слово ${t.sl}, пришлю программу».`),
+  tx('Директ на слово '+t.sl,`Привет! Это Алёна. Программу ${t.rod} присылаю в Telegram, там же сама отвечаю на вопросы. Нажми кнопку, сообщение уже написано.\n\nКнопка: Получить программу`),
+  tx('Пост-подарок в канале',post),
+  tx('Ссылка в твою личку',TG+encodeURIComponent(tgTekst(t))),
+  el('p',{class:'mel'},'Эту ссылку поставь на кнопку в директе и на слова «Написать Алёне» в посте. У человека сразу открывается переписка с тобой, и сообщение уже написано.')));
+}
+T.forEach(t=>$('#sez').append(el('button',{'data-i':t.id,type:'button',onclick:()=>sezon(t)},`${t.im} · ${t.d}`)));sezon(T[0]);
+
+/* вечные темы */
+[['Состояние','«Вроде всё нормально, а внутри пусто. Знаешь, на что это похоже?»'],['Страх','«Самое страшное это не возраст. Страшно, что жизнь проходит мимо».'],['Выбор места','«Алтай, Байкал или Аркаим? Туда едут с тремя разными вопросами».'],['История','«После Аркаима она начала выкладывать свою музыку на всех площадках. Вот что с ней произошло за три дня».'],['Изнутри','«Что мы делаем в шесть утра, пока туристы спят».']]
+.forEach(([a,b])=>$('#vechnye').append(tx(a,b+'\nВ конце: «Напиши МЕСТО, три вопроса, и скажу, куда тебе сейчас».')));
+
+/* разговор */
+[['1. Узнать','Привет! Рада тебе. Что тебя зацепило? И что сейчас происходит, что захотелось поехать?'],['2. Отразить её словами','Понимаю. Ко мне часто приезжают именно с этим: снаружи всё есть, а радости нет.'],['3. Показать голосом, минута','Что будет на третий день и что там случилось с похожей участницей. Следом программа и один отзыв.'],['4. Позвать','Хочешь, закреплю за тобой место? Нужна бронь, остальное позже. Кто бронирует в этом месяце, первой выбирает комнату и получает созвон со мной перед поездкой.']]
+.forEach(([a,b])=>$('#razgovor').append(tx(a,b)));
+
+/* телефон */
+const G={kom:['ig','Instagram, комментарии'],dir:['ig','Instagram, директ'],kan:['kanal','Telegram, твой канал'],lic:['lichka','Telegram, твоя личка']};
+let otv={};
+function mesto(m,kto,poyas){const[c,n]=G[m];$('#gde').className='gde '+c;$('#gde').textContent=n;$('#poyas').textContent=poyas;$('#sh1').textContent=kto;$('#sh2').textContent=n.replace('твой','').replace('твоя','').replace(',  ',', ');$('#sh2').style.color=`var(--${c})`;const tg=m==='kan'||m==='lic';$('#lenta').className='lenta'+(tg?' tg':'');$('#vyb').className='vyb'+(tg?' tg':'')}
+const chisto=()=>$('#lenta').replaceChildren();
+function sk(t,ya,im){const d=el('div',{class:'s'+(ya?' ya':'')});if(im)d.append(el('img',{src:`f/${im}.jpg`,alt:''}));d.append(t);$('#lenta').append(d);requestAnimationFrame(()=>{$('#lenta').scrollTop=im?d.offsetTop-70:$('#lenta').scrollHeight})}
+function kn(...b){$('#vyb').replaceChildren(...b.map(([t,f])=>el('button',{type:'button',onclick:f},t)))}
+const zanovo=['Пройти ещё раз',()=>start(dverSeychas)];
+let dverSeychas='mesto';
+function start(d){dverSeychas=d;otv={};document.querySelectorAll('.dver').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d));chisto();
+ if(d==='mesto'){mesto('kom','Твой рилс','Человек посмотрел рилс и пишет слово под ним.');sk('«Вроде всё нормально, а внутри пусто. Напиши МЕСТО, три вопроса, и скажу, куда тебе сейчас».');kn(['Написать МЕСТО',()=>{sk('МЕСТО',1);setTimeout(v0,450)}])}
+ else{mesto('kom','Твой рилс','Этот человек уже хочет на Байкал. Вопросы ему не нужны.');sk('«11 марта везу группу на лёд Байкала. Напиши БАЙКАЛ, пришлю программу».');kn(['Написать БАЙКАЛ',()=>{sk('БАЙКАЛ',1);setTimeout(b1,450)}])}}
+function v0(){chisto();mesto('dir','Алёна','Сервис ответил сам, за секунды. Тебе ничего нажимать не нужно.');sk('Привет! Это Алёна. Три коротких вопроса, и скажу, какое место сейчас твоё. Начнём?');kn(['Начнём',()=>{sk('Начнём',1);v1()}])}
+function vopr(t,o,k,dal){sk(t);kn(...o.map(x=>[x,()=>{otv[k]=x;sk(x,1);dal()}]))}
+const v1=()=>vopr('Что сейчас ближе?',['Устала','Внутри пусто','Хочу перемен','Ищу себя'],'a',v2);
+const v2=()=>vopr('Сколько времени можешь взять для себя?',['3 дня','10 дней','2 недели'],'b',v3);
+const v3=()=>vopr('В ретритах уже была?',['Первый раз','Уже была'],'c',itog);
+function vybor(){if(otv.b==='3 дня')return'arkaim';if(otv.b==='2 недели'&&otv.c==='Уже была')return'tailand';return otv.a==='Устала'||otv.a==='Внутри пусто'?'baikal':'altai'}
+function itog(){const t=T.find(x=>x.id===vybor());$('#poyas').textContent='Ответ подбирается по трём кнопкам. Сам подарок ждёт в твоём канале.';sk(t.p.split('\n\n')[0]+' '+t.p.split('\n\n')[1]);sk('Собрала для тебя практику на 20 минут и даты. Забери в моём Telegram.');kn(['Забрать в Telegram',()=>kanal(t)])}
+function kanal(t){chisto();mesto('kan','Аркаим, Байкал, Алтай, Таиланд','Подарок это пост в канале. Кто подписался, увидит все туры года, даже если сейчас не поедет.');sk(`${t.p}\n\n${PRAKT}\n\nДаты: ${t.d}.${ranshe(t)}\n\n${PODP}`,0,t.f);kn(['Написать Алёне',()=>lichka(t)],zanovo)}
+function b1(){chisto();mesto('dir','Алёна','Одно сообщение и одна кнопка. Дальше человек сразу у тебя в личке.');const t=T[0];sk(`Привет! Это Алёна. Программу ${t.rod} присылаю в Telegram, там же сама отвечаю на вопросы. Нажми кнопку, сообщение уже написано.`);kn(['Получить программу',()=>lichka(t)])}
+function lichka(t){chisto();mesto('lic','Алёна Садовникова','Фраза уже стоит в поле ввода, человек её только отправил. Дальше отвечаешь ты.');sk(tgTekst(t),1);setTimeout(()=>{sk('Привет! Рада тебе. Что тебя зацепило? И что сейчас происходит, что захотелось поехать?');kn(['Ответить',()=>{sk('Устала, хочу тишины. Но боюсь ехать одна',1);setTimeout(()=>{sk('Понимаю тебя. Запишу голосовое, расскажу, как проходит первый вечер, и пришлю программу.');sk(`Хочешь, закреплю за тобой место на ${t.d}?`);kn(zanovo)},600)}])},600)}
+document.querySelectorAll('.dver').forEach(b=>b.onclick=()=>start(b.dataset.d));start('mesto');
+
+/* счёт */
+const sl=(n,a,b,c)=>{const x=n%100,y=n%10;return x>10&&x<20?c:y===1?a:y>1&&y<5?b:c};
+function schet(){const[m,n,r,p]=[1,2,3,4].map(i=>+$('#i'+i).value);$('#o1').textContent=m;$('#o2').textContent=n;$('#o3').textContent=r;$('#o4').textContent=p.toLocaleString('ru');
+ const w=n*r*p*.006,l=w*.21,b=Math.floor(l*.12);$('#r1').textContent=Math.round(w);$('#r2').textContent=Math.round(l);$('#r3').textContent=b;
+ const ost=m-b;$('#r4').textContent=ost<=0?'Мест хватает только на Instagram. Можно собирать лист ожидания.':`Осталось ${ost} ${sl(ost,'место','места','мест')}. Напиши лично ${Math.ceil(ost/.04)} бывшим участникам.`}
+[1,2,3,4].forEach(i=>$('#i'+i).oninput=schet);schet();
+
+/* план */
+const PL=[['15-17 декабря. Подключить слова МЕСТО и БАЙКАЛ','Технический специалист, 5-10 тысяч разово, или ты сама в ChatPlace, около 1 500 ₽ в месяц. Потом пройди всё сама с чужого телефона.'],['15-17 декабря. Четыре поста-подарка в канал','Тексты уже есть в блоке «Смени сезон». Добавь своё фото или видео.'],['18-20 декабря. Снять 20 коротких видео на Аркаиме','Автобус, рассвет, круг, руки, гвозди, лица тех, кто не против. Это запас рилсов на месяц.'],['19 декабря. В последний вечер показать Байкал','Расскажи маршрут, назови даты и возьми брони на месте.'],['21-27 декабря. Четыре рилса','Два со словом МЕСТО, два со словом БАЙКАЛ. Сценарии до съёмки смотрит ментор.'],['21-27 декабря. 50 личных сообщений бывшим участникам','Каждому своё, не рассылкой: «Вспомнила тебя, в марте везу на Байкал».'],['28 декабря. Прислать пять чисел','Просмотры, слова, дошли до подарка, написали в личку, забронировали. По ним решаем, что менять.']];
+let gal={};try{gal=JSON.parse(localStorage.getItem('alena-plan')||'{}')}catch(e){}
+PL.forEach(([a,b],i)=>{const c=el('input',{type:'checkbox'});c.checked=!!gal[i];c.onchange=()=>{gal[i]=c.checked;try{localStorage.setItem('alena-plan',JSON.stringify(gal))}catch(e){}};$('#plan').append(el('label',{},c,el('span',{},el('b',{},a),b)))});
+</script>
+</body>
+</html>
